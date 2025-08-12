@@ -1,0 +1,57 @@
+import json
+
+expenses = {}
+x = 1
+
+categories = {
+    "Gas":None,
+    "Fun":None,
+    "Groceries":None,
+    "Ministry":None
+}
+
+decision = input("Would you like to import previous expenses? (y/n)   ")
+
+if decision == "y":
+    with open("previous_expenses.json","r") as file:
+        expenses = json.load(file)
+        x = len(expenses)+1
+    print("Previous expenses imported successfully.")
+    print()
+    print(f"Your previous expenses are: {expenses}")
+    print()
+
+else:
+    pass
+
+while True:
+    decision2 = input("Would you like to view expenses, add expenses, or exit? (add, view, exit)   ")
+
+    if decision2 == "view":
+        print(f"Your current expenses are: {expenses}")
+
+    elif decision2 == "add":
+        cost = float(input("Please enter how much the item cost:  "))
+        
+        print(categories.keys())
+        
+        category = input("Please enter which category the purchase is:  ")
+        
+        answer = input("Would you like to enter in a description for the purchase? (y/n)   ")
+        
+        if answer == "y":
+            memo = input("Please enter a brief description:   ")
+        else:
+            memo = None
+        
+        temp_dict = {x:{"cost":cost,"category":category,"description":memo}}
+        expenses.update(temp_dict)
+
+        x = x+1
+
+    elif decision2 == "exit":
+        with open("previous_expenses.json",'w') as file:
+            json.dump(expenses,file)
+        print("Your data has been saved to previous_expenses.json. Closing program.")
+        exit()
+
